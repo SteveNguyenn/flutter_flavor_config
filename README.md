@@ -56,7 +56,7 @@ Install the latest version of the plugin
 
 Refer to [Android Setup Guide](./doc/ANDROID.md) for initial setup and advanced options
 
-No additional setup is required for iOS, however, for advanced usage refer to the [iOS Setup Guide](./doc/IOS.md)
+On iOS, CocoaPods needs no additional setup. Swift Package Manager needs one Run Script phase, see [Swift Package Manager](./doc/IOS.md#swift-package-manager). For advanced usage refer to the [iOS Setup Guide](./doc/IOS.md)
 
 ## Testing
 
