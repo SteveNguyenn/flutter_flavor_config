@@ -56,9 +56,7 @@ Add the plugin to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_flavor_config:
-    git:
-      url: https://github.com/SteveNguyenn/flutter_flavor_config.git
+  flutter_flavor_config: ^2.0.0
 ```
 
 ### Android
