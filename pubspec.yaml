@@ -1,6 +1,6 @@
 name: flutter_flavor_config
 description: Plugin that exposes environment variables to your Dart code in Flutter as well as to your native code in iOS and Android. Bring some 12 factor love to your Flutter apps
-version: 1.0.0
+version: 2.0.0
 homepage: https://github.com/SteveNguyenn/flutter_flavor_config
 
 environment:

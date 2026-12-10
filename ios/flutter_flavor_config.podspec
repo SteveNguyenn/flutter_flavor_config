@@ -12,8 +12,8 @@ Config Variables for your Flutter Apps.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Your Company' => 'email@example.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
-  s.public_header_files = 'Classes/**/*.h'
+  s.source_files = 'flutter_flavor_config/Sources/flutter_flavor_config/**/*.{h,m}'
+  s.public_header_files = 'flutter_flavor_config/Sources/flutter_flavor_config/include/**/*.h'
   s.dependency 'Flutter'
 
   # s.ios.deployment_target = '10.0'
@@ -22,7 +22,7 @@ Config Variables for your Flutter Apps.
     script: %(
 set -ex
 HOST_PATH="$SRCROOT/../"
-"${PODS_TARGET_SRCROOT}/Classes/BuildDotenvConfig.rb" "$HOST_PATH" "${PODS_TARGET_SRCROOT}/Classes"
+"${PODS_TARGET_SRCROOT}/Classes/BuildDotenvConfig.rb" "$HOST_PATH" "${PODS_TARGET_SRCROOT}/flutter_flavor_config/Sources/flutter_flavor_config"
 ),
     execution_position: :before_compile,
     input_files: ['$(SRCROOT)/Classes/BuildDotenvConfig.rb']

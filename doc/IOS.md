@@ -1,6 +1,40 @@
+With CocoaPods and Swift Package Manager alike, the build stops when the file selected by `.envfile` or `ENVFILE`
+does not exist, and a non-debug build also stops when there are no variables at all.
+
+## Swift Package Manager
+
+Skip this section if your app uses CocoaPods.
+
+Swift Package Manager needs Flutter 3.44 or newer. On an older Flutter, keep using CocoaPods.
+
+Do not put secrets in your env files. The values ship inside the app, and with Swift Package Manager they sit in
+a plain JSON file that anyone with the app package can read.
+
+Swift Package Manager cannot run the plugin's build script, so your app has to run it:
+
+1. In Xcode, select the `Runner` target > Build Phases > `+` > New Run Script Phase.
+2. Paste the script below.
+3. Uncheck **Based on dependency analysis**, so changes to your env file are picked up on every build.
+4. Make sure **User Script Sandboxing** (Build Settings) is `No`.
+
+```sh
+"$SRCROOT"/Flutter/ephemeral/Packages/.packages/flutter_flavor_config*/Scripts/build_dotenv_json.rb "$SRCROOT/" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/flutter_flavor_config.json"
+```
+
+The env file is chosen the same way as with CocoaPods (`ios/.envfile`, then `ENVFILE`, then `.env`).
+Without this phase the app still builds, but all variables are empty.
+
+In Swift, `import flutter_flavor_config` and call `FlutterFlavorConfigPlugin.env(for: "API_URL")`.
+
+For the `Info.plist` steps below, a Swift Package Manager app has no `.symlinks` folder. Use this path in the pre-action instead:
+
+```sh
+"${SRCROOT}"/Flutter/ephemeral/Packages/.packages/flutter_flavor_config*/../Classes/BuildXCConfig.rb "${SRCROOT}/" "${SRCROOT}/Flutter/tmp.xcconfig"
+```
+
 ## iOS Advanced Setup
 
-No additional setup is required is you are only reading env varibles from Obj-C/Swift code.
+With CocoaPods, no additional setup is required if you are only reading env variables from Obj-C/Swift code.
 
 Read variables declared in `.env` from your Obj-C classes like:
 

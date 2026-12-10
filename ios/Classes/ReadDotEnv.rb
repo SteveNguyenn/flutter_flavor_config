@@ -6,6 +6,17 @@
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
 
+# Xcode sets CONFIGURATION; shipping a release with every variable empty is never wanted.
+def require_variables(dotenv)
+  return unless dotenv.empty?
+
+  configuration = ENV['CONFIGURATION'].to_s
+  unless configuration.empty? || configuration.downcase.include?('debug')
+    abort("error: flutter_flavor_config found no environment variables for the #{configuration} build")
+  end
+  puts 'warning: flutter_flavor_config found no environment variables'
+end
+
 # TODO: introduce a parameter which controls how to build relative path
 def read_dot_env(envs_root)
   defaultEnvFile = '.env'
@@ -38,6 +49,9 @@ def read_dot_env(envs_root)
       raw = File.read(path)
     elsif File.exist?(file)
       raw = File.read(file)
+    elsif custom_env || ENV['ENVFILE']
+      # Falling back here would ship another environment's values without anyone noticing.
+      abort("error: env file '#{file}' selected by .envfile or ENVFILE was not found at #{path}")
     else
       defaultEnvPath = File.expand_path(File.join(envs_root, "../#{defaultEnvFile}"))
       puts "default path #{defaultEnvPath}"
@@ -45,8 +59,7 @@ def read_dot_env(envs_root)
         # try as absolute path
         defaultEnvPath = defaultEnvFile
       end
-      defaultRaw = File.read(defaultEnvPath)
-      raw = defaultRaw + "\n" + raw if defaultRaw
+      raw = File.read(defaultEnvPath)
     end
 
     raw.split("\n").inject({}) do |h, line|

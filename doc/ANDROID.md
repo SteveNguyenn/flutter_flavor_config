@@ -10,16 +10,20 @@ add the following line:
 
 `apply from: project(':flutter_flavor_config').projectDir.getPath() + "/dotenv.gradle"`
 
+The plugin writes into two build features. From AGP 8 you have to turn on `buildConfig`, and from AGP 9 `resValues` too:
+
+```groovy
+android {
+    buildFeatures {
+        buildConfig true
+        resValues true
+    }
+}
+```
+
 **Building a release version**
 
-When building your apk for release, the R8 code shrinker obfuscates the `BuildConfig` class which holds all the env variables and thus causes all the env variables to be null. To prevent this, the following has to be done:
-
-1. Add file `android/app/proguard-rules.pro` to your app's project.
-2. Add the below line to the newly created `proguard-rules.pro` file:
-    ```
-    -keep class com.yourcompany.app.BuildConfig { *; }
-    ```
-    where `com.yourcompany.app` should be replaced with your app's package name.
+No extra step is needed. `dotenv.gradle` adds an R8 rule that keeps your app's `BuildConfig` class, which holds your env variables.
 
 ## Usage in Java/Kotlin Code
 

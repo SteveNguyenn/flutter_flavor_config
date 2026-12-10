@@ -32,6 +32,9 @@ DerivedData
 *.xcuserstate
 project.xcworkspace
 
+ios/flutter_flavor_config/Sources/flutter_flavor_config/GeneratedDotEnv.m
 ios/Classes/GeneratedDotEnv.m
+**/.build/
+**/.swiftpm/
 
 **/ios/Flutter/tmp.xcconfig

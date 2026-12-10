@@ -41,6 +41,7 @@ The plugin writes variables into `BuildConfig`, so with newer AGP versions you m
 android {
     buildFeatures {
         buildConfig = true
+        resValues = true // needed from AGP 9, the plugin also writes string resources
     }
 }
 ```
@@ -162,6 +163,7 @@ android {
 
     buildFeatures {
         buildConfig = true
+        resValues = true
     }
 
     flavorDimensions += "default"
@@ -218,5 +220,5 @@ cd android
 
 - All values loaded from `.env` are strings.
 - Do not put sensitive secrets in `.env` for mobile apps.
-- If release builds return `null`, add a ProGuard keep rule for `BuildConfig`.
+- No ProGuard setup is needed for release builds, `dotenv.gradle` adds the keep rule for your app's `BuildConfig`.
 - For modern Android stacks, make sure your app uses a compatible JDK, AGP, Kotlin, and Gradle version.
